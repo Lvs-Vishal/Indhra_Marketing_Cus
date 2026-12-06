@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Indira Marketing — Digital Storefront</title>
+    <link rel="manifest" href="./manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: 'var(--brand-50, #eef4ff)',
+                            100: 'var(--brand-100, #d9e6ff)',
+                            500: 'var(--brand-primary, #2563eb)',
+                            600: 'var(--brand-primary, #1d4ed8)',
+                            700: 'var(--brand-primary, #1e40af)',
+                            900: 'var(--brand-dark, #0f172a)'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --brand-primary: #1d4ed8;
+            --brand-dark: #0f172a;
+            --brand-accent: #10b981;
+            --brand-bg: #f8fafc;
+            --brand-50: #eef4ff;
+            --brand-100: #d9e6ff;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-900 font-sans antialiased pb-32 transition-colors duration-200" style="background-color: var(--brand-bg, #f8fafc);">
+
+    <!-- FULL-SCREEN MAINTENANCE SHUTDOWN OVERLAY (Controlled by Admin Portal) -->
+    <div id="maintenanceOverlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex items-center justify-center p-5">
+        <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 text-center shadow-2xl space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
+                🛠️
+            </div>
+            <span class="inline-block bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                Scheduled Maintenance
+            </span>
+            <h2 id="maintStoreTitle" class="text-xl font-extrabold text-white">Indira Marketing</h2>
+            <p id="maintMessageText" class="text-sm text-slate-300 leading-relaxed">
+                The server is in maintenance. If you need to order the products call this number +91 9245413853
+            </p>
+            <div class="pt-2 space-y-2.5">
+                <a id="maintCallBtn" href="tel:+919245413853" class="block w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm py-3.5 rounded-2xl shadow-lg">
+                    Call Now: +91 9245413853
+                </a>
+                <a id="maintWhatsappBtn" href="https://wa.me/919245413853" target="_blank" class="block w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-3 rounded-2xl border border-slate-700">
+                    Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Admin-Customizable Announcement Strip -->
+    <div id="topAnnouncementBar" class="text-white text-center text-[11px] sm:text-xs font-bold py-2 px-4" style="background-color: var(--brand-dark);">
+        Welcome to Indira Marketing! Free delivery on orders above ₹1000 • Use code RKJ10 for 10% OFF
+    </div>
+
+    <!-- Store Closed Alert Banner -->
+    <div id="storeClosedBanner" class="hidden bg-rose-600 text-white text-center text-xs font-extrabold py-2 px-4">
+        Store is currently CLOSED for new orders. You can still browse our catalog.
+    </div>
+
+    <!-- Storefront Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="storeLogoContainer" class="w-11 h-11 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center shadow shrink-0 overflow-hidden" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));">
+                    RKJ
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 id="storeTitleText" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">Indira Marketing</h1>
+                        <span id="storeStatusPill" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> OPEN
+                        </span>
+                    </div>
+                    <p id="storeTaglineText" class="text-[11px] text-slate-500 truncate">Manufactured by RKJ Marketing • Retailed by Indira Marketing</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a id="headerCallLink" href="tel:+919245413853" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
+                    Call
+                </a>
+                <button onclick="openBasketDrawer()" class="relative text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5" style="background-color: var(--brand-primary);">
+                    <span>Basket</span>
+                    <span id="headerCartBadge" class="bg-white text-slate-900 text-[11px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & Sort Bar -->
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 pb-3 flex items-center gap-2">
+            <input id="customerSearchInput" type="text" oninput="renderCustomerCatalog()" placeholder="Search rice, oil, masala, snacks..." class="flex-1 px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none" />
+            <select id="customerSortSelect" onchange="renderCustomerCatalog()" class="px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                <option value="featured">Featured</option>
+                <option value="discount">Highest % OFF</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="border-t border-slate-100 bg-white">
+            <div id="customerCategoryPills" class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+    </header>
+
+    <!-- Store Info Hero Strip -->
+    <section class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 space-y-3">
+        <div class="text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: linear-gradient(110deg, var(--brand-dark), var(--brand-primary));">
+            <div>
+                <span id="heroPillText" class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full mb-1">Direct Store Ordering</span>
+                <h2 id="heroHeadlineText" class="text-base sm:text-xl font-extrabold">Fresh Groceries & Essentials at Best Prices</h2>
+                <p id="storeAddressBanner" class="text-xs text-white/85 mt-1">Astalakshmi, Keelamathur, Madurai, Tamil Nadu 625234</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a id="whatsappDirectBtn" href="https://wa.me/919245413853" target="_blank" class="text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow" style="background-color: var(--brand-accent);">
+                    WhatsApp Store
+                </a>
+                <button onclick="copyStoreLink()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl border border-white/20">
+                    Share Link
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Promo Coupons Strip -->
+        <div id="activeOffersStrip" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </section>
+
+    <!-- Product Grid -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5">
+        <div class="flex items-center justify-between mb-3">
+            <h3 id="catalogHeadingText" class="font-extrabold text-sm sm:text-base text-slate-900">All Store Products</h3>
+            <span id="catalogCountText" class="text-xs text-slate-500 font-semibold">0 items</span>
+        </div>
+
+        <div id="customerProductGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </main>
+
+    <!-- Customizable Footer -->
+    <footer class="max-w-6xl mx-auto px-3 sm:px-6 mt-10 pt-5 border-t border-slate-200 text-center text-xs text-slate-500">
+        <p id="storeFooterText">© 2026 Indira Marketing • Products Manufactured by RKJ Marketing • Keelamathur, Madurai</p>
+    </footer>
+
+    <!-- Floating Bottom Cart Bar -->
+    <div id="floatingCartBar" class="hidden fixed bottom-16 sm:bottom-16 inset-x-3 sm:inset-x-auto sm:right-6 sm:w-96 z-40 text-white rounded-2xl p-3.5 shadow-2xl border border-white/15 flex items-center justify-between" style="background-color: var(--brand-dark);">
+        <div>
+            <p id="floatingCartSummary" class="text-xs font-extrabold">0 Items • ₹0</p>
+            <p id="floatingCartSavings" class="text-[11px] text-emerald-400 font-semibold">You save ₹0</p>
+        </div>
+        <button onclick="openBasketDrawer()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+            View Basket →
+        </button>
+    </div>
+
+    <!-- Slide-Over Basket & Checkout Modal -->
+    <div id="basketModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl overflow-y-auto">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-base text-slate-900">Your Shopping Basket</h3>
+                    <p id="deliveryRuleHint" class="text-[11px] text-emerald-700 font-semibold">Free delivery on orders above ₹1000</p>
+                </div>
+                <button onclick="closeBasketDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold">✕</button>
+            </div>
+
+            <div id="basketItemsList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+            <div class="p-4 pb-16 sm:pb-16 border-t border-slate-200 bg-slate-50 space-y-3 text-xs">
+                <!-- Coupon Code Input & Available Coupons Box -->
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <input id="basketCouponInput" type="text" placeholder="Enter Coupon Code (e.g. RKJ10)" class="flex-1 px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono uppercase text-xs" />
+                        <button type="button" onclick="applyBasketCoupon()" class="px-3 py-1.5 rounded-lg text-white font-extrabold text-xs" style="background-color: var(--brand-primary);">Apply</button>
+                    </div>
+                    <div id="basketAvailableCouponsChips" class="flex flex-wrap gap-1.5"></div>
+                    <div id="appliedCouponRow" class="hidden flex items-center justify-between text-[11px] bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold">
+                        <span id="appliedCouponLabel">Coupon applied!</span>
+                        <button type="button" onclick="removeBasketCoupon()" class="text-rose-600 underline">Remove</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="custOrderName" type="text" placeholder="Your Full Name *" class="px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                    <input id="custOrderPhone" type="tel" placeholder="Mobile Number *" class="px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="custDeliveryMode" onchange="renderBasketDrawer()" class="px-3 py-2 border border-slate-300 rounded-xl bg-white font-bold">
+                        <option value="Home Delivery">Home Delivery</option>
+                        <option value="Store Pickup">Store Pickup</option>
+                    </select>
+                    <input id="custOrderPincode" type="text" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')" placeholder="Pincode (e.g. 625234) *" class="px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="custOrderEmail" type="email" placeholder="Email Address (Optional)" class="px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                    <input id="custOrderLandmark" type="text" placeholder="Landmark / Alt Phone" class="px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <input id="custOrderAddress" type="text" placeholder="Full Street / House / Shop Address *" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                <input id="custOrderNote" type="text" placeholder="Delivery Instructions / Note (Optional)" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+
+                <!-- Optional B2B GSTIN & Inter-State IGST Auto-Detection -->
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700">Need B2B GST Invoice? (Optional)</span>
+                        <span id="custGstinTaxBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">B2C • TN CGST+SGST</span>
+                    </div>
+                    <input id="custBuyerGstin" type="text" maxlength="15" oninput="handleCustomerGstinInput()" placeholder="Enter 15-Digit Buyer GSTIN (e.g. 33AABCU9603R1ZM)" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono uppercase text-xs" />
+                    <p id="custGstinValidationMsg" class="hidden text-[10px] font-bold"></p>
+                </div>
+
+                <!-- Payment Method: Dynamic UPI QR + 12-Digit UTR or Cash on Delivery -->
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-[11px]">Payment Method</span>
+                        <select id="custPaymentMethod" onchange="renderBasketDrawer()" class="px-2.5 py-1 border border-slate-300 rounded-lg font-bold text-xs bg-slate-50">
+                            <option value="UPI">UPI App Pay + WhatsApp Screenshot</option>
+                            <option value="COD">Cash on Delivery / Pickup</option>
+                        </select>
+                    </div>
+                    <div id="upiPaymentQrSection" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+                        <div class="flex items-center gap-3">
+                            <img id="dynamicUpiQrImg" src="" alt="UPI QR" class="w-16 h-16 rounded-lg border border-slate-300 bg-white p-1 shrink-0" />
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <p class="text-[11px] font-extrabold text-slate-800 truncate">Pay <span id="upiQrPayAmountText" class="text-brand-700">₹0</span> to <span id="upiQrMerchantIdText" class="font-mono">9245413853@ibl</span></p>
+                                <button type="button" onclick="launchCustomerUpiApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 px-3 rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition">
+                                    <span>1. Pay <span id="upiDirectBtnAmount">₹0</span> via UPI App</span>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-600 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug">
+                            <strong>Step 1:</strong> Tap <em>Pay via UPI App</em> (or scan QR) to complete payment &amp; take a screenshot.<br/>
+                            <strong>Step 2:</strong> Tap <em>Place Order &amp; Send on WhatsApp</em> below, then attach your payment screenshot in WhatsApp.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1">
+                    <div class="flex justify-between text-slate-600"><span>Item Total</span><span id="basketSubtotal">₹0</span></div>
+                    <div class="flex justify-between text-emerald-700 font-semibold"><span>MRP Savings</span><span id="basketSavings">-₹0</span></div>
+                    <div id="basketCouponDiscountRow" class="hidden flex justify-between text-emerald-700 font-extrabold"><span>Coupon Discount</span><span id="basketCouponDiscountVal">-₹0</span></div>
+                    <div class="flex justify-between text-slate-600"><span id="basketTaxModeLabel">Included Tax (CGST + SGST)</span><span id="basketIncludedTaxVal">₹0.00</span></div>
+                    <div class="flex justify-between text-slate-600"><span>Delivery Fee</span><span id="basketDeliveryFee">₹0</span></div>
+                    <div class="flex justify-between font-extrabold text-sm text-slate-900 pt-1 border-t border-slate-200"><span>Grand Total</span><span id="basketGrandTotal">₹0</span></div>
+                </div>
+
+                <button onclick="submitCustomerOrder()" class="w-full text-white font-extrabold text-xs sm:text-sm py-3.5 rounded-xl shadow-lg" style="background-color: var(--brand-primary);">
+                    Place Order & Send on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="customerToast" class="fixed top-16 right-4 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all">
+        <span id="customerToastText">Updated</span>
+    </div>
+
+    <!-- Live Cloud Database (Firestore) Real-Time Bridge for rkj-marketing-pos-225c1 -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const RKJ_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC7gB13O4JzBjZYyjTNDx6QNHggTpO2Esk",
+            authDomain: "rkj-marketing-pos-225c1.firebaseapp.com",
+            projectId: "rkj-marketing-pos-225c1",
+            storageBucket: "rkj-marketing-pos-225c1.firebasestorage.app",
+            messagingSenderId: "233876426284",
+            appId: "1:233876426284:web:d34d5de495dabd2ef88b89"
+        };
+
+        async function initConsumerCloudSync() {
+            try {
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : RKJ_FIREBASE_CONFIG;
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'rkj-marketing-pos-225c1';
+                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rkj_store_config', 'main');
+                const ordersDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rkj_store_orders', 'main');
+
+                onSnapshot(storeDocRef, function (snap) {
+                    if (!snap.exists()) {
+                        console.warn('No store config found in Firestore yet.');
+                        return;
+                    }
+                    const cloudCfg = snap.data();
+                    if (!window.storeData) return;
+                    if (cloudCfg.settings) window.storeData.settings = Object.assign({}, window.storeData.settings, cloudCfg.settings);
+                    if (Array.isArray(cloudCfg.coupons)) window.storeData.coupons = cloudCfg.coupons;
+                    if (Array.isArray(cloudCfg.categories)) window.storeData.categories = cloudCfg.categories;
+                    if (Array.isArray(cloudCfg.products)) window.storeData.products = cloudCfg.products;
+
+                    try {
+                        const local = JSON.parse(localStorage.getItem('rkj_marketing_gst_app_v2') || '{}');
+                        local.settings = window.storeData.settings;
+                        local.coupons = window.storeData.coupons;
+                        local.categories = window.storeData.categories;
+                        local.products = window.storeData.products;
+                        localStorage.setItem('rkj_marketing_gst_app_v2', JSON.stringify(local));
+                    } catch (e) {}
+
+                    if (typeof window.syncStoreBranding === 'function') window.syncStoreBranding();
+                    if (typeof window.renderCategoryPills === 'function') window.renderCategoryPills();
+                    if (typeof window.renderCustomerCatalog === 'function') window.renderCustomerCatalog();
+                    if (typeof window.updateCartIndicators === 'function') window.updateCartIndicators();
+                }, function (err) {
+                    console.warn('Store config listener error:', err);
+                });
+
+                let latestCloudOrders = [];
+                onSnapshot(ordersDocRef, function (snap) {
+                    if (snap.exists() && Array.isArray(snap.data().orders)) {
+                        latestCloudOrders = snap.data().orders;
+                    }
+                }, function (err) {
+                    console.warn('Orders listener error:', err);
+                });
+
+                window.pushCustomerOrderToCloud = async function (newOrder, updatedProducts) {
+                    if (!auth.currentUser) return newOrder.id;
+                    const counterDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rkj_store_counters', 'main');
+                    let atomicInvoiceId = newOrder.id;
+                    try {
+                        atomicInvoiceId = await runTransaction(db, async function (tx) {
+                            const cSnap = await tx.get(counterDocRef);
+                            const nextSeq = (cSnap.exists() && typeof cSnap.data().seq === 'number') ? cSnap.data().seq + 1 : (latestCloudOrders.length + 1);
+                            tx.set(counterDocRef, { seq: nextSeq, updatedAt: Date.now() }, { merge: true });
+                            return 'RKJ/26-27/' + String(nextSeq).padStart(4, '0');
+                        });
+                        newOrder.id = atomicInvoiceId;
+                    } catch (txErr) {
+                        console.warn('Atomic invoice counter fallback:', txErr);
+                    }
+                    const mergedOrders = [newOrder].concat(latestCloudOrders.filter(function (o) { return o.id !== newOrder.id; }));
+                    await setDoc(ordersDocRef, { orders: mergedOrders, updatedAt: Date.now() }, { merge: true });
+                    try {
+                        const custDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rkj_customer_profiles', 'main');
+                        const custEntry = {
+                            name: newOrder.customerName || '',
+                            phone: newOrder.customerPhone || '',
+                            email: newOrder.customerEmail || '',
+                            address: newOrder.customerAddress || '',
+                            pincode: newOrder.customerPincode || '',
+                            landmark: newOrder.customerLandmark || '',
+                            gstin: newOrder.customerGstin || '',
+                            lastOrderId: newOrder.id,
+                            lastOrderDate: newOrder.createdAt || new Date().toISOString(),
+                            lastOrderTotal: (newOrder.items || []).reduce(function (s, i) { return s + (Number(i.price || 0) * Number(i.qty || 0)); }, 0) - Number(newOrder.couponDiscount || 0) + Number(newOrder.deliveryFee || 0)
+                        };
+                        await setDoc(custDocRef, {
+                            customersMap: {
+                                [(newOrder.customerPhone || newOrder.customerName || Date.now()).toString().trim().toLowerCase()]: custEntry
+                            },
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                    } catch (custErr) {
+                        console.warn('Customer profile cloud save note:', custErr);
+                    }
+                    if (Array.isArray(updatedProducts)) {
+                        await setDoc(storeDocRef, { products: updatedProducts, updatedAt: Date.now() }, { merge: true });
+                    }
+                    return atomicInvoiceId;
+                };
+            } catch (err) {
+                console.warn('Cloud sync fallback active:', err);
+            }
+        }
+
+        initConsumerCloudSync();
+    </script>
+
+    <!-- Consumer Storefront Logic -->
+    <script>
+        var STORAGE_KEY = 'rkj_marketing_gst_app_v2';
+        var syncChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('rkj_store_live_sync') : null;
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+
+        var GST_STATE_CODES = {
+            '01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand',
+            '06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim',
+            '12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya',
+            '18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh',
+            '24':'Gujarat','27':'Maharashtra','29':'Karnataka','30':'Goa','32':'Kerala','33':'Tamil Nadu',
+            '34':'Puducherry','36':'Telangana','37':'Andhra Pradesh'
+        };
+
+        function validateGstinChecksum(gstin) {
+            var clean = String(gstin || '').trim().toUpperCase();
+            if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(clean)) {
+                return { valid: false, reason: 'Must be 15 valid GSTIN characters (e.g. 33AABCU9603R1ZM)' };
+            }
+            var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            var sum = 0;
+            for (var i = 0; i < 14; i++) {
+                var val = chars.indexOf(clean[i]);
+                var factor = (i % 2 === 0) ? 1 : 2;
+                var prod = val * factor;
+                sum += Math.floor(prod / 36) + (prod % 36);
+            }
+            var checkCode = (36 - (sum % 36)) % 36;
+            var expectedChar = chars[checkCode];
+            if (clean[14] !== expectedChar) {
+                return { valid: false, reason: 'Invalid GSTIN checksum digit (expected ' + expectedChar + ')' };
+            }
+            var stateCode = clean.slice(0, 2);
+            var storeStateCode = String((storeData.settings && storeData.settings.gstin) || '33ADRPJ8246P1ZR').slice(0, 2);
+            var isInterState = stateCode !== storeStateCode;
+            return {
+                valid: true,
+                gstin: clean,
+                stateCode: stateCode,
+                stateName: GST_STATE_CODES[stateCode] || ('State ' + stateCode),
+                isInterState: isInterState
+            };
+        }
+
+        function handleCustomerGstinInput() {
+            var inp = document.getElementById('custBuyerGstin');
+            var msg = document.getElementById('custGstinValidationMsg');
+            var badge = document.getElementById('custGstinTaxBadge');
+            if (!inp || !msg || !badge) return;
+            var val = inp.value.trim().toUpperCase();
+            inp.value = val;
+            if (!val) {
+                msg.classList.add('hidden');
+                badge.textContent = 'B2C • TN CGST+SGST';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+                renderBasketDrawer();
+                return;
+            }
+            var res = validateGstinChecksum(val);
+            msg.classList.remove('hidden');
+            if (res.valid) {
+                msg.textContent = '✓ Verified ' + res.stateName + ' (' + res.stateCode + ') • ' + (res.isInterState ? 'Inter-State IGST Applied' : 'Intra-State CGST + SGST Applied');
+                msg.className = 'text-[10px] font-bold text-emerald-700';
+                badge.textContent = 'B2B • ' + (res.isInterState ? 'IGST (' + res.stateCode + ')' : 'CGST+SGST (33)');
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                msg.textContent = '✕ ' + res.reason;
+                msg.className = 'text-[10px] font-bold text-rose-600';
+                badge.textContent = 'Invalid GSTIN';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+            }
+            renderBasketDrawer();
+        }
+
+        var fallbackStoreData = {
+            settings: {
+                storeName: 'Indira Marketing',
+                tagline: 'Manufactured by RKJ Marketing • Retailed by Indira Marketing',
+                phone: '919245413853',
+                gstin: '33ADRPJ8246P1ZR',
+                upiId: '9245413853@ibl',
+                address: 'Astalakshmi, Keelamathur, Madurai, Tamil Nadu 625234',
+                isOpen: true,
+                minOrder: 250,
+                freeDeliveryAbove: 1000,
+                deliveryCharge: 40,
+                isMaintenance: false,
+                maintenanceMessage: 'The server is in maintenance. If you need to order the products call this number +91 9245413853',
+                maintenancePhone: '+91 9245413853',
+                themePrimary: '#1d4ed8',
+                themeDark: '#0f172a',
+                themeAccent: '#10b981',
+                themeBg: '#f8fafc',
+                logoText: 'IM',
+                logoImage: '',
+                topAnnouncement: 'Welcome to Indira Marketing! Free delivery on orders above ₹1000 • Use code RKJ10 for 10% OFF',
+                heroPill: 'Direct Store Ordering',
+                heroTitle: 'Fresh Groceries & Essentials at Best Prices',
+                heroSubtitle: 'Astalakshmi, Keelamathur, Madurai, Tamil Nadu 625234',
+                catalogTitle: 'All Store Products',
+                footerText: '© 2026 Indira Marketing • Products Manufactured by RKJ Marketing • Keelamathur, Madurai'
+            },
+            coupons: [
+                { id: 'c1', code: 'RKJ10', type: 'PERCENT', value: 10, minOrder: 300, maxDiscount: 150, desc: '10% OFF on orders above ₹300', active: true, showOnBanner: true },
+                { id: 'c2', code: 'SAVE50', type: 'FLAT', value: 50, minOrder: 500, maxDiscount: 50, desc: 'Flat ₹50 OFF on orders above ₹500', active: true, showOnBanner: true }
+            ],
+            categories: ['All', 'Rice & Grains', 'Cooking Oils', 'Spices & Masala', 'Pulses & Dal', 'Beverages', 'Snacks & Biscuits', 'Household & Cleaning', 'Personal Care'],
+            products: [
+                { id: 'p1', name: 'India Gate Classic Basmati Rice', category: 'Rice & Grains', pack: '5 kg Bag', hsn: '1006', gst: 5, mrp: 695, price: 589, stock: 24, emoji: '🌾', image: '' },
+                { id: 'p2', name: 'Gold Winner Refined Sunflower Oil', category: 'Cooking Oils', pack: '1 L Pouch', hsn: '1512', gst: 5, mrp: 155, price: 132, stock: 45, emoji: '🌻', image: '' },
+                { id: 'p3', name: 'Aachi Kulambu Chilli Masala', category: 'Spices & Masala', pack: '200 g Pack', hsn: '0910', gst: 5, mrp: 88, price: 74, stock: 38, emoji: '🌶️', image: '' },
+                { id: 'p4', name: 'Toor Dal Premium Unpolished', category: 'Pulses & Dal', pack: '1 kg Pack', hsn: '0713', gst: 0, mrp: 185, price: 158, stock: 8, emoji: '🥣', image: '' },
+                { id: 'p5', name: '3 Roses Natural Care Tea', category: 'Beverages', pack: '500 g Pack', hsn: '0902', gst: 5, mrp: 290, price: 255, stock: 19, emoji: '☕', image: '' },
+                { id: 'p6', name: 'Britannia Good Day Cashew Cookies', category: 'Snacks & Biscuits', pack: '600 g Family Pack', hsn: '1905', gst: 18, mrp: 120, price: 99, stock: 30, emoji: '🍪', image: '' },
+                { id: 'p7', name: 'Surf Excel Matic Liquid Front Load', category: 'Household & Cleaning', pack: '2 L Refill', hsn: '3402', gst: 18, mrp: 450, price: 379, stock: 6, emoji: '🧴', image: '' },
+                { id: 'p8', name: 'Mysore Sandal Classic Soap (Pack of 3)', category: 'Personal Care', pack: '3 x 125 g', hsn: '3401', gst: 18, mrp: 246, price: 215, stock: 0, emoji: '🧼', image: '' }
+            ],
+            orders: []
+        };
+
+        var storeData = loadStorefrontState();
+            window.storeData = storeData;
+        window.storeData = storeData;
+        var selectedCategory = 'All';
+        var basket = {};
+        var appliedCouponCode = '';
+
+        function loadStorefrontState() {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    return {
+                        settings: Object.assign({}, fallbackStoreData.settings, parsed.settings || {}),
+                        coupons: Array.isArray(parsed.coupons) ? parsed.coupons : fallbackStoreData.coupons.slice(),
+                        categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : fallbackStoreData.categories.slice(),
+                        products: Array.isArray(parsed.products) ? parsed.products : fallbackStoreData.products.slice(),
+                        orders: Array.isArray(parsed.orders) ? parsed.orders : []
+                    };
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(fallbackStoreData));
+        }
+
+        function showCustomerToast(msg) {
+            var el = document.getElementById('customerToast');
+            var txt = document.getElementById('customerToastText');
+            if (!el || !txt) return;
+            txt.textContent = msg;
+            el.classList.remove('opacity-0');
+            clearTimeout(window.__custToastTimer);
+            window.__custToastTimer = setTimeout(function () {
+                el.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function syncStoreBranding() {
+            var s = storeData.settings;
+
+            document.documentElement.style.setProperty('--brand-primary', s.themePrimary || '#1d4ed8');
+            document.documentElement.style.setProperty('--brand-dark', s.themeDark || '#0f172a');
+            document.documentElement.style.setProperty('--brand-accent', s.themeAccent || '#10b981');
+            document.documentElement.style.setProperty('--brand-bg', s.themeBg || '#f8fafc');
+            document.body.style.backgroundColor = s.themeBg || '#f8fafc';
+
+            var maintOverlay = document.getElementById('maintenanceOverlay');
+            if (s.isMaintenance) {
+                maintOverlay.classList.remove('hidden');
+                document.getElementById('maintStoreTitle').textContent = s.storeName || 'Indira Marketing';
+                document.getElementById('maintMessageText').textContent = s.maintenanceMessage || 'The server is in maintenance. If you need to order the products call this number +91 9245413853';
+                var mPhone = s.maintenancePhone || '+91 9245413853';
+                var mDigits = mPhone.replace(/\D/g, '');
+                document.getElementById('maintCallBtn').textContent = 'Call Now: ' + mPhone;
+                document.getElementById('maintCallBtn').href = 'tel:+' + mDigits;
+                document.getElementById('maintWhatsappBtn').href = 'https://wa.me/' + mDigits;
+            } else {
+                maintOverlay.classList.add('hidden');
+            }
+
+            var annBar = document.getElementById('topAnnouncementBar');
+            if (s.topAnnouncement) {
+                annBar.textContent = s.topAnnouncement;
+                annBar.classList.remove('hidden');
+            } else {
+                annBar.classList.add('hidden');
+            }
+
+            var logoBox = document.getElementById('storeLogoContainer');
+            if (s.logoImage) {
+                logoBox.innerHTML = '<img src="' + s.logoImage + '" alt="Logo" class="w-full h-full object-cover" />';
+            } else {
+                logoBox.textContent = s.logoText || 'IM';
+            }
+
+            document.getElementById('storeTitleText').textContent = s.storeName || 'Indira Marketing';
+            document.getElementById('storeTaglineText').textContent = s.tagline || 'Wholesale & Retail Super Store';
+            document.getElementById('heroPillText').textContent = s.heroPill || 'Direct Store Ordering';
+            document.getElementById('heroHeadlineText').textContent = s.heroTitle || 'Fresh Groceries & Essentials at Best Prices';
+            document.getElementById('storeAddressBanner').textContent = s.heroSubtitle || s.address || '';
+            document.getElementById('storeFooterText').textContent = s.footerText || ('© 2026 ' + (s.storeName || 'Indira Marketing'));
+            document.getElementById('deliveryRuleHint').textContent = 'Free delivery on orders above ₹' + (s.freeDeliveryAbove || 1000);
+
+            var cleanPhone = (s.phone || '919245413853').replace(/\D/g, '');
+            document.getElementById('headerCallLink').href = 'tel:+' + cleanPhone;
+            document.getElementById('whatsappDirectBtn').href = 'https://wa.me/' + cleanPhone;
+
+            var statusPill = document.getElementById('storeStatusPill');
+            var closedBanner = document.getElementById('storeClosedBanner');
+            if (s.isOpen) {
+                statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> OPEN';
+                statusPill.className = 'inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+                closedBanner.classList.add('hidden');
+            } else {
+                statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> CLOSED';
+                statusPill.className = 'inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0';
+                closedBanner.classList.remove('hidden');
+            }
+
+            var activeCoupons = (storeData.coupons || []).filter(function (c) { return c.active && c.showOnBanner !== false; });
+            var strip = document.getElementById('activeOffersStrip');
+            if (activeCoupons.length > 0) {
+                strip.classList.remove('hidden');
+                strip.innerHTML = activeCoupons.map(function (c) {
+                    return '<button type="button" onclick="quickCopyCoupon(\'' + escapeHtml(c.code) + '\')" class="shrink-0 bg-white border border-dashed border-slate-300 hover:border-slate-500 rounded-xl px-3 py-2 text-left flex items-center gap-2 shadow-2xs">' +
+                        '<span class="font-mono font-extrabold text-xs px-2 py-0.5 rounded text-white" style="background-color: var(--brand-primary);">' + escapeHtml(c.code) + '</span>' +
+                        '<span class="text-[11px] font-semibold text-slate-700">' + escapeHtml(c.desc) + '</span>' +
+                    '</button>';
+                }).join('');
+            } else {
+                strip.classList.add('hidden');
+            }
+        }
+
+        function quickCopyCoupon(code) {
+            appliedCouponCode = code;
+            var inp = document.getElementById('basketCouponInput');
+            if (inp) inp.value = code;
+            showCustomerToast('Coupon ' + code + ' selected! Open basket to apply.');
+        }
+
+        function renderCategoryPills() {
+            var wrap = document.getElementById('customerCategoryPills');
+            wrap.innerHTML = storeData.categories.map(function (cat) {
+                var active = cat === selectedCategory;
+                var styleAttr = active ? 'style="background-color: var(--brand-primary); color: #ffffff;"' : '';
+                var cls = active
+                    ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-2xs'
+                    : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700';
+                return '<button type="button" onclick="selectCategory(\'' + escapeHtml(cat) + '\')" ' + styleAttr + ' class="' + cls + '">' + escapeHtml(cat) + '</button>';
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryPills();
+            renderCustomerCatalog();
+        }
+
+        function renderCustomerCatalog() {
+            var q = (document.getElementById('customerSearchInput').value || '').toLowerCase().trim();
+            var sort = document.getElementById('customerSortSelect').value;
+
+            var items = storeData.products.filter(function (p) {
+                var catMatch = selectedCategory === 'All' || p.category === selectedCategory;
+                var textMatch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return catMatch && textMatch;
+            });
+
+            if (sort === 'low') {
+                items.sort(function (a, b) { return a.price - b.price; });
+            } else if (sort === 'high') {
+                items.sort(function (a, b) { return b.price - a.price; });
+            } else if (sort === 'discount') {
+                items.sort(function (a, b) {
+                    var da = a.mrp > 0 ? (a.mrp - a.price) / a.mrp : 0;
+                    var db = b.mrp > 0 ? (b.mrp - b.price) / b.mrp : 0;
+                    return db - da;
+                });
+            }
+
+            document.getElementById('catalogHeadingText').textContent = selectedCategory === 'All' ? (storeData.settings.catalogTitle || 'All Store Products') : selectedCategory;
+            document.getElementById('catalogCountText').textContent = items.length + ' items';
+
+            var grid = document.getElementById('customerProductGrid');
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-xs text-slate-500">No products found matching your filter.</div>';
+                return;
+            }
+
+            grid.innerHTML = items.map(function (p) {
+                var qty = basket[p.id] || 0;
+                var outOfStock = Number(p.stock || 0) <= 0;
+                var discPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+
+                var mediaHtml = p.image
+                    ? '<div class="w-full h-40 sm:h-44 rounded-xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden p-1.5"><img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" class="w-full h-full object-contain" /></div>'
+                    : '<div class="w-full h-40 sm:h-44 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200/70 flex items-center justify-center text-5xl">' + (p.emoji || '📦') + '</div>';
+
+                var actionBtn = outOfStock
+                    ? '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-extrabold">Out of Stock</span>'
+                    : (qty === 0
+                        ? '<button type="button" onclick="changeBasketQty(\'' + p.id + '\', 1)" class="px-3.5 py-1.5 rounded-xl text-white font-extrabold text-xs transition shadow-2xs" style="background-color: var(--brand-primary);">+ ADD</button>'
+                        : '<div class="inline-flex items-center gap-2 text-white rounded-xl px-2 py-1 text-xs font-extrabold" style="background-color: var(--brand-primary);">' +
+                            '<button type="button" onclick="changeBasketQty(\'' + p.id + '\', -1)" class="w-5 h-5 flex items-center justify-center">−</button>' +
+                            '<span>' + qty + '</span>' +
+                            '<button type="button" onclick="changeBasketQty(\'' + p.id + '\', 1)" class="w-5 h-5 flex items-center justify-center">+</button>' +
+                          '</div>');
+
+                return '<div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-2xs hover:shadow-md transition flex flex-col justify-between">' +
+                    '<div>' +
+                        '<div class="relative">' +
+                            mediaHtml +
+                            (discPct > 0 ? '<span class="absolute top-2 left-2 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-lg shadow" style="background-color: var(--brand-accent);">' + discPct + '% OFF</span>' : '') +
+                        '</div>' +
+                        '<p class="text-[10px] font-bold text-slate-400 uppercase mt-2.5">' + escapeHtml(p.category) + '</p>' +
+                        '<h4 class="font-extrabold text-xs sm:text-sm text-slate-900 line-clamp-2 mt-0.5">' + escapeHtml(p.name) + '</h4>' +
+                        '<p class="text-[11px] text-slate-500 mt-0.5">' + escapeHtml(p.pack) + '</p>' +
+                    '</div>' +
+                    '<div class="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100">' +
+                        '<div>' +
+                            '<p class="font-extrabold text-sm sm:text-base text-slate-900">₹' + p.price + '</p>' +
+                            (p.mrp > p.price ? '<p class="text-[11px] text-slate-400 line-through">₹' + p.mrp + '</p>' : '') +
+                        '</div>' +
+                        actionBtn +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function changeBasketQty(productId, delta) {
+            var prod = storeData.products.find(function (p) { return p.id === productId; });
+            if (!prod) return;
+            var next = (basket[productId] || 0) + delta;
+            if (next <= 0) {
+                delete basket[productId];
+            } else {
+                if (next > Number(prod.stock || 0)) {
+                    showCustomerToast('Only ' + prod.stock + ' units available in stock.');
+                    next = Number(prod.stock || 0);
+                }
+                if (next > 0) basket[productId] = next;
+            }
+            updateCartIndicators();
+            renderCustomerCatalog();
+            if (!document.getElementById('basketModal').classList.contains('hidden')) {
+                renderBasketDrawer();
+            }
+        }
+
+        function applyBasketCoupon() {
+            var code = (document.getElementById('basketCouponInput').value || '').trim().toUpperCase();
+            if (!code) {
+                showCustomerToast('Enter a coupon code first.');
+                return;
+            }
+            var found = (storeData.coupons || []).find(function (c) { return c.active && c.code === code; });
+            if (!found) {
+                showCustomerToast('Invalid or inactive coupon code.');
+                return;
+            }
+            var t = getBasketTotals();
+            if (t.subtotal < Number(found.minOrder || 0)) {
+                showCustomerToast('Minimum order ₹' + found.minOrder + ' required for ' + found.code);
+                return;
+            }
+            appliedCouponCode = found.code;
+            renderBasketDrawer();
+            updateCartIndicators();
+            showCustomerToast('Coupon ' + found.code + ' applied!');
+        }
+
+        function selectAndApplyCoupon(code) {
+            document.getElementById('basketCouponInput').value = code;
+            applyBasketCoupon();
+        }
+
+        function removeBasketCoupon() {
+            appliedCouponCode = '';
+            document.getElementById('basketCouponInput').value = '';
+            renderBasketDrawer();
+            updateCartIndicators();
+        }
+
+        function getBasketTotals() {
+            var totalQty = 0;
+            var subtotal = 0;
+            var mrpTotal = 0;
+            var items = [];
+
+            Object.keys(basket).forEach(function (pid) {
+                var prod = storeData.products.find(function (p) { return p.id === pid; });
+                var qty = basket[pid];
+                if (prod && qty > 0) {
+                    totalQty += qty;
+                    subtotal += prod.price * qty;
+                    mrpTotal += (prod.mrp || prod.price) * qty;
+                    items.push({
+                        id: prod.id,
+                        name: prod.name,
+                        pack: prod.pack,
+                        hsn: prod.hsn || '2106',
+                        gst: Number(prod.gst || 0),
+                        mrp: Number(prod.mrp || prod.price),
+                        price: Number(prod.price),
+                        qty: qty
+                    });
+                }
+            });
+
+            var savings = Math.max(0, mrpTotal - subtotal);
+            var couponDiscount = 0;
+            var validCoupon = null;
+
+            if (appliedCouponCode) {
+                var cpn = (storeData.coupons || []).find(function (c) { return c.active && c.code === appliedCouponCode; });
+                if (cpn && subtotal >= Number(cpn.minOrder || 0)) {
+                    validCoupon = cpn;
+                    if (cpn.type === 'PERCENT') {
+                        couponDiscount = Math.round((subtotal * Number(cpn.value || 0)) / 100);
+                        if (Number(cpn.maxDiscount || 0) > 0) {
+                            couponDiscount = Math.min(couponDiscount, Number(cpn.maxDiscount));
+                        }
+                    } else {
+                        couponDiscount = Math.min(subtotal, Number(cpn.value || 0));
+                    }
+                }
+            }
+
+            var modeEl = document.getElementById('custDeliveryMode');
+            var isPickup = modeEl && modeEl.value === 'Store Pickup';
+            var s = storeData.settings;
+            var deliveryFee = (subtotal === 0 || isPickup || subtotal >= Number(s.freeDeliveryAbove || 1000)) ? 0 : Number(s.deliveryCharge || 40);
+            var grandTotal = Math.max(0, subtotal - couponDiscount + deliveryFee);
+
+            var gstinVal = (document.getElementById('custBuyerGstin') ? document.getElementById('custBuyerGstin').value : '').trim().toUpperCase();
+            var gstCheck = gstinVal ? validateGstinChecksum(gstinVal) : { valid: false, isInterState: false };
+            var includedTax = 0;
+            items.forEach(function (it) {
+                var gross = it.price * it.qty;
+                var rate = Number(it.gst || 0);
+                if (rate > 0) includedTax += (gross - (gross / (1 + rate / 100)));
+            });
+
+            return {
+                totalQty: totalQty,
+                subtotal: subtotal,
+                savings: savings,
+                couponDiscount: couponDiscount,
+                validCoupon: validCoupon,
+                deliveryFee: deliveryFee,
+                grandTotal: grandTotal,
+                includedTax: includedTax,
+                gstInfo: gstCheck,
+                items: items
+            };
+        }
+
+        function updateCartIndicators() {
+            var t = getBasketTotals();
+            document.getElementById('headerCartBadge').textContent = t.totalQty;
+            var bar = document.getElementById('floatingCartBar');
+            if (t.totalQty > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('floatingCartSummary').textContent = t.totalQty + ' Item' + (t.totalQty > 1 ? 's' : '') + ' • ₹' + t.grandTotal;
+                document.getElementById('floatingCartSavings').textContent = 'Total Savings: ₹' + (t.savings + t.couponDiscount);
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function openBasketDrawer() {
+            renderBasketDrawer();
+            document.getElementById('basketModal').classList.remove('hidden');
+        }
+
+        function closeBasketDrawer() {
+            document.getElementById('basketModal').classList.add('hidden');
+        }
+
+        function renderBasketDrawer() {
+            var t = getBasketTotals();
+            var list = document.getElementById('basketItemsList');
+            if (t.items.length === 0) {
+                list.innerHTML = '<div class="text-center py-12 text-xs text-slate-400">Your basket is empty. Add products from the store catalog!</div>';
+            } else {
+                list.innerHTML = t.items.map(function (it) {
+                    return '<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">' +
+                        '<div class="min-w-0 flex-1">' +
+                            '<p class="font-extrabold text-slate-900 truncate">' + escapeHtml(it.name) + '</p>' +
+                            '<p class="text-[11px] text-slate-500">₹' + it.price + ' × ' + it.qty + ' = ₹' + (it.price * it.qty) + '</p>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-1.5">' +
+                            '<button type="button" onclick="changeBasketQty(\'' + it.id + '\', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold">−</button>' +
+                            '<span class="font-extrabold w-5 text-center">' + it.qty + '</span>' +
+                            '<button type="button" onclick="changeBasketQty(\'' + it.id + '\', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-bold">+</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            var appliedRow = document.getElementById('appliedCouponRow');
+            var cpnDiscRow = document.getElementById('basketCouponDiscountRow');
+            var chipsWrap = document.getElementById('basketAvailableCouponsChips');
+            if (chipsWrap) {
+                var publicCpns = (storeData.coupons || []).filter(function (c) { return c.active && c.showOnBanner !== false; });
+                chipsWrap.innerHTML = publicCpns.map(function (c) {
+                    return '<button type="button" onclick="selectAndApplyCoupon(\'' + escapeHtml(c.code) + '\')" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded border border-dashed border-slate-300 hover:border-slate-500 bg-slate-50 text-slate-800">Use ' + escapeHtml(c.code) + '</button>';
+                }).join('');
+            }
+            if (t.validCoupon && t.couponDiscount > 0) {
+                appliedRow.classList.remove('hidden');
+                document.getElementById('appliedCouponLabel').textContent = 'Code ' + t.validCoupon.code + ' applied (-₹' + t.couponDiscount + ')';
+                cpnDiscRow.classList.remove('hidden');
+                document.getElementById('basketCouponDiscountVal').textContent = '-₹' + t.couponDiscount;
+            } else {
+                appliedRow.classList.add('hidden');
+                cpnDiscRow.classList.add('hidden');
+            }
+
+            document.getElementById('basketSubtotal').textContent = '₹' + t.subtotal;
+            document.getElementById('basketSavings').textContent = '-₹' + t.savings;
+            document.getElementById('basketDeliveryFee').textContent = t.deliveryFee === 0 ? 'FREE' : '₹' + t.deliveryFee;
+            document.getElementById('basketGrandTotal').textContent = '₹' + t.grandTotal;
+            document.getElementById('basketTaxModeLabel').textContent = (t.gstInfo && t.gstInfo.valid && t.gstInfo.isInterState)
+                ? 'Included Tax (Inter-State IGST)'
+                : 'Included Tax (CGST + SGST)';
+            document.getElementById('basketIncludedTaxVal').textContent = '₹' + t.includedTax.toFixed(2);
+
+            var payMethod = document.getElementById('custPaymentMethod') ? document.getElementById('custPaymentMethod').value : 'UPI';
+            var upiSection = document.getElementById('upiPaymentQrSection');
+            if (upiSection) {
+                if (payMethod === 'UPI') {
+                    upiSection.classList.remove('hidden');
+                    var upiId = (storeData.settings && storeData.settings.upiId) ? storeData.settings.upiId : '9245413853@ibl';
+                    var storeName = (storeData.settings && storeData.settings.storeName) ? storeData.settings.storeName : 'Indira Marketing';
+                    var upiUri = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(storeName) + '&am=' + encodeURIComponent(t.grandTotal.toFixed(2)) + '&cu=INR';
+                    document.getElementById('dynamicUpiQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(upiUri);
+                    document.getElementById('upiQrPayAmountText').textContent = '₹' + t.grandTotal;
+                    var btnAmtEl = document.getElementById('upiDirectBtnAmount');
+                    if (btnAmtEl) btnAmtEl.textContent = '₹' + t.grandTotal;
+                    document.getElementById('upiQrMerchantIdText').textContent = upiId;
+                } else {
+                    upiSection.classList.add('hidden');
+                }
+            }
+        }
+
+        function launchCustomerUpiApp() {
+            var t = getBasketTotals();
+            if (t.items.length === 0 || t.grandTotal <= 0) {
+                showCustomerToast('Please add items to your basket first.');
+                return;
+            }
+            var upiId = (storeData.settings && storeData.settings.upiId) ? storeData.settings.upiId : '9245413853@ibl';
+            var storeName = (storeData.settings && storeData.settings.storeName) ? storeData.settings.storeName : 'Indira Marketing';
+            var note = 'Order Payment - ' + storeName;
+            var upiUri = 'upi://pay?pa=' + encodeURIComponent(upiId) +
+                '&pn=' + encodeURIComponent(storeName) +
+                '&am=' + encodeURIComponent(t.grandTotal.toFixed(2)) +
+                '&cu=INR' +
+                '&tn=' + encodeURIComponent(note);
+            showCustomerToast('Opening UPI app for ₹' + t.grandTotal + '... Take a screenshot after paying!');
+            window.location.href = upiUri;
+        }
+
+        async function submitCustomerOrder() {
+            if (!storeData.settings.isOpen) {
+                showCustomerToast('Store is currently closed for new orders.');
+                return;
+            }
+            var t = getBasketTotals();
+            if (t.items.length === 0) {
+                showCustomerToast('Please add items to your basket first.');
+                return;
+            }
+            var name = (document.getElementById('custOrderName').value || '').trim();
+            var phone = (document.getElementById('custOrderPhone').value || '').trim();
+            var mode = document.getElementById('custDeliveryMode').value;
+            var pincode = (document.getElementById('custOrderPincode').value || '').trim();
+            var email = (document.getElementById('custOrderEmail').value || '').trim();
+            var landmark = (document.getElementById('custOrderLandmark').value || '').trim();
+            var address = (document.getElementById('custOrderAddress').value || '').trim();
+            var orderNote = (document.getElementById('custOrderNote').value || '').trim();
+            var buyerGstin = (document.getElementById('custBuyerGstin').value || '').trim().toUpperCase();
+            var payMethod = document.getElementById('custPaymentMethod').value;
+
+            if (!name || phone.length < 10) {
+                showCustomerToast('Please enter your name and 10-digit mobile number.');
+                return;
+            }
+            if (!address) {
+                showCustomerToast('Please enter your delivery or pickup address.');
+                return;
+            }
+            if (pincode && pincode.length !== 6) {
+                showCustomerToast('Please enter a valid 6-digit pincode.');
+                return;
+            }
+            if (buyerGstin && !t.gstInfo.valid) {
+                showCustomerToast('Please enter a valid 15-digit GSTIN or leave it blank.');
+                return;
+            }
+
+            var latest = loadStorefrontState();
+            var orderId = 'RKJ/26-27/' + String(latest.orders.length + 1).padStart(4, '0');
+            var isB2B = Boolean(buyerGstin && t.gstInfo.valid);
+            var orderObj = {
+                id: orderId,
+                billType: isB2B ? 'B2B' : 'B2C',
+                hasGst: true,
+                isInterState: isB2B ? t.gstInfo.isInterState : false,
+                placeOfSupply: isB2B ? (t.gstInfo.stateCode + '-' + t.gstInfo.stateName) : '33-Tamil Nadu',
+                source: 'Consumer Storefront',
+                customerName: name,
+                customerPhone: phone,
+                customerEmail: email,
+                customerPincode: pincode,
+                customerLandmark: landmark,
+                customerNote: orderNote,
+                customerAddress: address + (pincode ? (' - ' + pincode) : ''),
+                customerGstin: isB2B ? buyerGstin : '',
+                paymentMethod: payMethod,
+                utrNumber: payMethod === 'UPI' ? 'WhatsApp Screenshot' : '',
+                deliveryMode: mode,
+                status: 'New',
+                createdAt: new Date().toISOString(),
+                deliveryFee: t.deliveryFee,
+                couponCode: t.validCoupon ? t.validCoupon.code : '',
+                couponDiscount: t.couponDiscount,
+                items: t.items
+            };
+
+            t.items.forEach(function (ordered) {
+                var p = latest.products.find(function (prod) { return prod.id === ordered.id; });
+                if (p) p.stock = Math.max(0, Number(p.stock || 0) - Number(ordered.qty || 0));
+            });
+
+            if (typeof window.pushCustomerOrderToCloud === 'function') {
+                orderId = await window.pushCustomerOrderToCloud(orderObj, latest.products);
+                orderObj.id = orderId;
+            }
+
+            latest.orders.unshift(orderObj);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(latest));
+            storeData = latest;
+            window.storeData = storeData;
+
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'RKJ_NEW_ORDER', ts: Date.now() });
+                } catch (e) {}
+            }
+
+            var msgLines = [
+                '*New Website Order — ' + storeData.settings.storeName + '*',
+                'Invoice No: ' + orderId,
+                'Bill Type: ' + orderObj.billType + ' (' + (orderObj.isInterState ? 'IGST' : 'CGST+SGST') + ')',
+                'Customer: ' + name + ' (' + phone + ')',
+                email ? ('Email: ' + email) : '',
+                isB2B ? ('Buyer GSTIN: ' + buyerGstin) : '',
+                'Payment: ' + (payMethod === 'UPI' ? 'UPI Paid (Attaching Payment Screenshot below)' : 'Cash on Delivery / Pickup'),
+                'Mode: ' + mode + (address ? (' — ' + address) : '') + (pincode ? (' (' + pincode + ')') : ''),
+                landmark ? ('Landmark / Alt: ' + landmark) : '',
+                orderNote ? ('Note: ' + orderNote) : '',
+                '------------------------'
+            ].filter(Boolean);
+            t.items.forEach(function (it) {
+                msgLines.push('• ' + it.name + ' (' + it.pack + ') x' + it.qty + ' = ₹' + (it.price * it.qty));
+            });
+            msgLines.push('------------------------');
+            if (t.couponDiscount > 0) msgLines.push('Coupon (' + t.validCoupon.code + '): -₹' + t.couponDiscount);
+            msgLines.push('*Grand Total: ₹' + t.grandTotal + '*');
+            if (payMethod === 'UPI') {
+                msgLines.push('');
+                msgLines.push('📸 _Please attach your UPI payment screenshot in this chat to confirm your order._');
+            }
+
+            basket = {};
+            appliedCouponCode = '';
+            ['custOrderName', 'custOrderPhone', 'custOrderPincode', 'custOrderEmail', 'custOrderLandmark', 'custOrderAddress', 'custOrderNote', 'custBuyerGstin'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            updateCartIndicators();
+            closeBasketDrawer();
+            renderCustomerCatalog();
+            showCustomerToast(payMethod === 'UPI'
+                ? 'Order ' + orderId + ' placed! Attach your payment screenshot in WhatsApp.'
+                : 'Order ' + orderId + ' placed! Sent to Admin & WhatsApp.');
+
+            var storeWa = (storeData.settings.phone || '919245413853').replace(/\D/g, '');
+            window.open('https://wa.me/' + storeWa + '?text=' + encodeURIComponent(msgLines.join('\n')), '_blank');
+        }
+
+        function copyStoreLink() {
+            var temp = document.createElement('input');
+            temp.value = window.location.href;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showCustomerToast('Store link copied to clipboard!');
+        }
+
+        function refreshStorefrontLive() {
+            storeData = loadStorefrontState();
+            syncStoreBranding();
+            renderCategoryPills();
+            renderCustomerCatalog();
+            updateCartIndicators();
+        }
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === STORAGE_KEY) {
+                refreshStorefrontLive();
+            }
+        });
+
+        window.addEventListener('focus', refreshStorefrontLive);
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) refreshStorefrontLive();
+        });
+
+        if (syncChannel) {
+            syncChannel.onmessage = function (ev) {
+                if (ev.data && ev.data.type === 'RKJ_STORE_UPDATED') {
+                    refreshStorefrontLive();
+                }
+            };
+        }
+
+        window.addEventListener('DOMContentLoaded', refreshStorefrontLive);
+    </script>
+</body>
+</html>
